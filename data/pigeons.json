@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1779676683198",
+    "name": "闪电号",
+    "ringNumber": "CHN-2024-00123",
+    "ownerName": "张三",
+    "fileName": "sample_track.txt",
+    "hasRoute": true,
+    "createdAt": "2026-05-25T02:38:03.198Z"
+  },
+  {
+    "id": "1779677259741",
+    "name": "乖乖号",
+    "ringNumber": "CHN-2024-00456",
+    "ownerName": "李四",
+    "fileName": "sample_track.txt",
+    "hasRoute": true,
+    "createdAt": "2026-05-25T02:47:39.741Z"
+  }
+]

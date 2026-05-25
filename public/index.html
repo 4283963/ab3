@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信鸽飞行轨迹追踪系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <h1>🕊️ 信鸽轨迹追踪</h1>
+            </header>
+
+            <div class="upload-section">
+                <h2>上传轨迹文件</h2>
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label>鸽子名称</label>
+                        <input type="text" id="pigeonName" placeholder="例如：闪电号" required>
+                    </div>
+                    <div class="form-group">
+                        <label>足环编号</label>
+                        <input type="text" id="ringNumber" placeholder="例如：CHN-2024-00123">
+                    </div>
+                    <div class="form-group">
+                        <label>鸽主姓名</label>
+                        <input type="text" id="ownerName" placeholder="例如：张三">
+                    </div>
+                    <div class="form-group">
+                        <label>轨迹文件</label>
+                        <input type="file" id="trackFile" accept=".txt,.csv,.json" required>
+                        <p class="hint">格式：经度,纬度,时间戳（每行一个点）</p>
+                    </div>
+                    <div class="form-group">
+                        <label>比赛路线 <span class="optional">(可选)</span></label>
+                        <input type="file" id="routeFile" accept=".txt,.csv,.json">
+                        <p class="hint">格式：经度,纬度（每行一个航点），上传后自动检测偏航</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary">上传轨迹</button>
+                </form>
+            </div>
+
+            <div class="pigeons-section">
+                <h2>鸽子列表</h2>
+                <div id="pigeonList" class="pigeon-list"></div>
+            </div>
+
+            <div id="statsSection" class="stats-section hidden">
+                <h2>飞行统计</h2>
+                <div id="statsContent"></div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="map-header">
+                <div id="currentPigeon" class="current-pigeon">
+                    <span>请选择一只鸽子查看轨迹</span>
+                </div>
+                <div class="map-controls">
+                    <button id="playBtn" class="btn btn-control" disabled>▶ 播放</button>
+                    <button id="pauseBtn" class="btn btn-control" disabled>⏸ 暂停</button>
+                    <button id="resetBtn" class="btn btn-control" disabled>⟲ 重置</button>
+                    <div class="speed-control">
+                        <label>速度:</label>
+                        <select id="speedSelect" disabled>
+                            <option value="0.5">0.5x</option>
+                            <option value="1" selected>1x</option>
+                            <option value="2">2x</option>
+                            <option value="5">5x</option>
+                            <option value="10">10x</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div id="mapContainer" class="map-container"></div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://webapi.amap.com/maps?v=2.0&key=YOUR_AMAP_KEY"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
